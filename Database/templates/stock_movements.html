@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Movements - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Wholesale</h2>
+                <p>{{user_name}}</p>
+            </div>
+            <ul class="nav-menu">
+                {{nav_items}}
+            </ul>
+            <div class="sidebar-footer">
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="page-header">
+                <h1>Stock Movements</h1>
+            </div>
+            
+            <div class="card">
+                <h3>Record New Movement</h3>
+                <form method="POST" action="/stock-movement/create" class="form-grid">
+                    <div class="form-row">
+                        <select name="product_id" required>
+                            <option value="">Select Product</option>
+                            {{product_options}}
+                        </select>
+                        <select name="warehouse_id" required>
+                            <option value="">Select Warehouse</option>
+                            {{warehouse_options}}
+                        </select>
+                        <select name="movement_type" required>
+                            <option value="IN">IN</option>
+                            <option value="OUT">OUT</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="number" name="quantity" placeholder="Quantity" required min="1">
+                        <select name="suppliers_id">
+                            {{supplier_options}}
+                        </select>
+                        <input type="text" name="reason" placeholder="Reason">
+                    </div>
+                    <button type="submit" class="btn">Record Movement</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Warehouse</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Supplier</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{movements_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

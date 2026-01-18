@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Wholesale Accessories</h1>
+                <p>Sign in to your account</p>
+            </div>
+            
+            {{error}}
+            {{message}}
+            
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" 
+                           placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" 
+                           placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            
+            <p class="text-center mt-20">
+                Don't have an account? <a href="/register" class="text-link">Register here</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Show error/message if present
+        document.addEventListener('DOMContentLoaded', function() {
+            var error = '{{error}}';
+            var message = '{{message}}';
+            
+            if (error && error !== '') {
+                var errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-error';
+                errorDiv.textContent = error;
+                document.querySelector('form').insertBefore(errorDiv, document.querySelector('form').firstChild);
+            }
+            
+            if (message && message !== '') {
+                var msgDiv = document.createElement('div');
+                msgDiv.className = 'alert alert-success';
+                msgDiv.textContent = message;
+                document.querySelector('form').insertBefore(msgDiv, document.querySelector('form').firstChild);
+            }
+        });
+    </script>
+</body>
+</html>

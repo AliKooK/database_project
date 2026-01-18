@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Tables - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: 4px; }
+        .form-group input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        .insert-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Wholesale</h2>
+                <p>{{user_name}}</p>
+            </div>
+            <ul class="nav-menu">
+                {{nav_items}}
+            </ul>
+            <div class="sidebar-footer">
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="page-header">
+                <h1>Database Tables (Admin)</h1>
+            </div>
+            
+            <div class="card">
+                <h3>Select Table</h3>
+                <form method="GET" action="/admin/table" class="form-inline">
+                    <select name="name" required>
+                        <option value="">Choose a table...</option>
+                        {{table_options}}
+                    </select>
+                    <button type="submit" class="btn btn-primary">View Table</button>
+                </form>
+            </div>
+            
+            {{insert_form}}
+            
+            {{table_content}}
+        </main>
+    </div>
+</body>
+</html>

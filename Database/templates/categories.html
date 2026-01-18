@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Wholesale</h2>
+                <p>{{user_name}}</p>
+            </div>
+            <ul class="nav-menu">
+                {{nav_items}}
+            </ul>
+            <div class="sidebar-footer">
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="page-header">
+                <h1>Categories</h1>
+            </div>
+            
+            <div class="card">
+                <h3>Create New Category</h3>
+                <form method="POST" action="/category/create" class="form-inline">
+                    <input type="text" name="category_name" placeholder="Category Name" required>
+                    <select name="parent_category_id">
+                        {{parent_options}}
+                    </select>
+                    <button type="submit" class="btn btn-primary">Create Category</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>All Categories</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Parent</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{categories_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

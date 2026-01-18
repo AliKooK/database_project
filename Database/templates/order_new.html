@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Order - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/dashboard" class="navbar-brand">Wholesale Accessories</a>
+            
+            <ul class="navbar-nav">
+                {{nav_items}}
+            </ul>
+            
+            <div class="navbar-user">
+                <span>{{user_name}}</span>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Create New Order</h1>
+            <p>Add products to your order</p>
+        </div>
+        
+        <form method="POST" action="/order/create" id="order-form">
+            <div class="form-card">
+                <h2>Order Items</h2>
+                
+                <div id="order-items">
+                    <div class="order-item">
+                        <select name="product_id" class="form-control product-select" required>
+                            <option value="">Select a product</option>
+                            {{product_options}}
+                        </select>
+                        <input type="number" name="quantity" class="form-control" value="1" min="1" placeholder="Qty">
+                        <button type="button" class="remove-btn" onclick="removeItem(this)">×</button>
+                    </div>
+                </div>
+                
+                <button type="button" id="add-item-btn" class="btn btn-secondary" onclick="addItem()">
+                    + Add Another Product
+                </button>
+            </div>
+            
+            <div class="form-card">
+                <h2>Shipping Address</h2>
+                
+                <div class="form-group">
+                    <label for="address_id">Select Address</label>
+                    <select id="address_id" name="address_id" class="form-control" onchange="toggleNewAddress(this)">
+                        {{address_options}}
+                    </select>
+                </div>
+                
+                <div id="new-address-fields">
+                    <div class="form-group">
+                        <label for="new_address">Street Address</label>
+                        <input type="text" id="new_address" name="new_address" class="form-control" 
+                               placeholder="123 Main Street">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new_city">City</label>
+                            <input type="text" id="new_city" name="new_city" class="form-control" 
+                                   placeholder="City">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="new_country">Country</label>
+                            <input type="text" id="new_country" name="new_country" class="form-control" 
+                                   placeholder="Country">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="new_postal">Postal Code</label>
+                            <input type="text" id="new_postal" name="new_postal" class="form-control" 
+                                   placeholder="12345">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button type="submit" class="btn btn-primary">Create Order</button>
+                <a href="/orders" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // Store product options for adding new items
+        var productOptions = '{{product_options}}';
+        
+        function addItem() {
+            var container = document.getElementById('order-items');
+            var newItem = document.createElement('div');
+            newItem.className = 'order-item';
+            newItem.innerHTML = `
+                <select name="product_id" class="form-control product-select" required>
+                    <option value="">Select a product</option>
+                    ${productOptions}
+                </select>
+                <input type="number" name="quantity" class="form-control" value="1" min="1" placeholder="Qty">
+                <button type="button" class="remove-btn" onclick="removeItem(this)">×</button>
+            `;
+            container.appendChild(newItem);
+        }
+        
+        function removeItem(btn) {
+            var items = document.querySelectorAll('.order-item');
+            if (items.length > 1) {
+                btn.parentElement.remove();
+            }
+        }
+        
+        function toggleNewAddress(select) {
+            var newFields = document.getElementById('new-address-fields');
+            if (select.value === 'new' || select.value === '') {
+                newFields.classList.add('show');
+            } else {
+                newFields.classList.remove('show');
+            }
+        }
+        
+        // Show new address fields by default if no addresses exist
+        document.addEventListener('DOMContentLoaded', function() {
+            var select = document.getElementById('address_id');
+            if (select.options.length <= 2) {
+                document.getElementById('new-address-fields').classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

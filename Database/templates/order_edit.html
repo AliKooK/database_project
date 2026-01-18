@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Order - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Wholesale</h2>
+                <p>{{user_name}}</p>
+            </div>
+            <ul class="nav-menu">
+                {{nav_items}}
+            </ul>
+            <div class="sidebar-footer">
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>Edit Order #{{order_id}}</h1>
+                <a href="/orders" class="btn">← Back to Orders</a>
+            </div>
+            
+            <div class="card">
+                <h3>Order Details</h3>
+                <table class="data-table" style="max-width:500px;">
+                    <tr><td><strong>Customer:</strong></td><td>{{customer_name}}</td></tr>
+                    <tr><td><strong>Order Date:</strong></td><td>{{order_date}}</td></tr>
+                    <tr><td><strong>Status:</strong></td><td>{{order_status}}</td></tr>
+                    <tr><td><strong>Total Amount:</strong></td><td>${{total_amount}}</td></tr>
+                    <tr><td><strong>Amount Paid:</strong></td><td>${{paid_total}}</td></tr>
+                </table>
+            </div>
+            
+            {{add_form}}
+            
+            <div class="card">
+                <h3>Order Items</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{items_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Wholesale</h2>
+                <p>{{user_name}}</p>
+            </div>
+            <ul class="nav-menu">
+                {{nav_items}}
+            </ul>
+            <div class="sidebar-footer">
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="page-header">
+                <h1>Payments</h1>
+            </div>
+            
+            <div class="card">
+                <h3>Make Payment (Split Payments Supported)</h3>
+                <form method="POST" action="/payment/create" class="form-inline">
+                    <select name="order_id" id="order_select" required onchange="updateRemaining()">
+                        <option value="">Select Order</option>
+                        {{order_options}}
+                    </select>
+                    <select name="payment_method" required>
+                        <option value="">Payment Method</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Cash">Cash</option>
+                        <option value="PayPal">PayPal</option>
+                    </select>
+                    <input type="number" name="amount_paid" id="amount_paid" step="0.01" min="0.01" placeholder="Amount" required style="width:100px;">
+                    <button type="submit" class="btn btn-primary">Pay Now</button>
+                </form>
+                <p id="remaining_info" style="margin-top:10px;color:#666;"></p>
+            </div>
+            
+            <div class="card">
+                <h3>Payment History</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Order</th>
+                            <th>Payer</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{payments_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script>
+        function updateRemaining() {
+            var select = document.getElementById('order_select');
+            var info = document.getElementById('remaining_info');
+            var amountInput = document.getElementById('amount_paid');
+            var option = select.options[select.selectedIndex];
+            if (option && option.dataset.remaining) {
+                var remaining = parseFloat(option.dataset.remaining);
+                info.textContent = 'Remaining balance: $' + remaining.toFixed(2);
+                amountInput.max = remaining;
+                amountInput.value = remaining;
+            } else {
+                info.textContent = '';
+                amountInput.value = '';
+            }
+        }
+    </script>
+</body>
+</html>

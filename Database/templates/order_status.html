@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status - Wholesale Accessories</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Wholesale</h2>
+                <p>{{user_name}}</p>
+            </div>
+            <ul class="nav-menu">
+                {{nav_items}}
+            </ul>
+            <div class="sidebar-footer">
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="page-header">
+                <h1>Order Statuses</h1>
+            </div>
+            
+            <div class="card">
+                <h3>Add New Status</h3>
+                <form method="POST" action="/order-status/create" class="form-inline">
+                    <input type="text" name="status_name" placeholder="Status Name" required>
+                    <input type="text" name="status_note" placeholder="Note (optional)">
+                    <button type="submit" class="btn">Add Status</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Status Name</th>
+                            <th>Note</th>
+                            <th>Orders Using</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{statuses_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
